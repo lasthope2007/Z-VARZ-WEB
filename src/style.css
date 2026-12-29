@@ -886,3 +886,28 @@ li::marker {
 ol[lang="fa"] {
   list-style-type: persian;
 }
+
+.detail .art .exercise-gif {
+  width: 180px;
+  height: 180px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.demo-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.demo-controls:empty {
+  display: none;
+}
+.category-filter {
+  display: block;
+  margin-top: 12px;
+}
+.detail .exercise-summary {
+  text-align: start;
+}

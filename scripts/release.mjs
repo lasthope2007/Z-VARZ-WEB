@@ -16,15 +16,31 @@ save(
     site +
     "</loc></url></urlset>",
 );
+const exercises = JSON.parse(read("library.json")).exercises;
+const demos = new Set();
+for (const { sourceDemo } of exercises) {
+  if (!sourceDemo) continue;
+  assert(
+    process.env.ZVARZ_INCLUDE_GIFS === "1" &&
+      sourceDemo.startsWith("/media/videos/"),
+    "Exercise GIFs require an opt-in build",
+  );
+  const source = sourceDemo.slice("/media/".length);
+  const output = "dist" + sourceDemo;
+  fs.mkdirSync(output.slice(0, output.lastIndexOf("/")), { recursive: true });
+  fs.copyFileSync(source, output);
+  demos.add(sourceDemo.slice(1));
+}
 const all = fs
   .readdirSync("dist", { recursive: true })
   .map((x) => x.replaceAll("\\", "/"))
   .filter((x) => fs.statSync("dist/" + x).isFile());
 for (const f of all)
   assert(
-    /^(assets\/[^/]+\.(js|css|woff2)|icons\/[^/]+\.(svg|png)|art\/(training.webp|garden.svg)|media\/(\.gitkeep|[^/]+\.(jpg|jpeg|png|gif|webp))|index.html|manifest.webmanifest|library.json|LICENSE.txt|NOTICE.md|Vazirmatn-LICENSE.txt|sitemap.xml|robots.txt)$/i.test(
-      f,
-    ),
+    demos.has(f) ||
+      /^(assets\/[^/]+\.(js|css|woff2)|icons\/[^/]+\.(svg|png)|art\/(training.webp|garden.svg)|media\/(\.gitkeep|[^/]+\.(jpg|jpeg|png|gif|webp))|index.html|manifest.webmanifest|library.json|LICENSE.txt|NOTICE.md|Vazirmatn-LICENSE.txt|sitemap.xml|robots.txt)$/i.test(
+        f,
+      ),
     "Unexpected output " + f,
   );
 for (const icon of JSON.parse(read("manifest.webmanifest")).icons)

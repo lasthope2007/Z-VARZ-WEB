@@ -228,10 +228,12 @@ async function boot() {
   const r = await fetch(base + "library.json");
   if (!r.ok) throw Error();
   const data: Data = await r.json();
-  const { exercises, workouts, muscles, equipment, settings } = data;
+  const { exercises, workouts, muscles, categories, equipment, settings } =
+    data;
   const index = new Map(exercises.map((x) => [x.id, x])),
     m = byName(muscles),
-    g = byName(equipment);
+    g = byName(equipment),
+    categoryNames = byName(categories);
   const texts = exercises.map((x) =>
     normalize(
       [
@@ -239,6 +241,7 @@ async function boot() {
         x.name,
         x.id,
         m[x.muscle],
+        categoryNames[x.category],
         g[x.gear],
         x.terms,
         ...x.others,
@@ -253,6 +256,7 @@ async function boot() {
       [q, search] = useState(""),
       [muscle, filter] = useState(""),
       [gear, equip] = useState(""),
+      [category, selectCategory] = useState(""),
       [limit, more] = useState(24);
     const [state, set] = useState<Personal>(initial || { plans: [] }),
       { plans, draft } = state;
@@ -332,12 +336,14 @@ async function boot() {
       (x, i) =>
         (!muscle || x.muscle === muscle) &&
         (!gear || x.gear === gear) &&
+        (!category || x.category === category) &&
         matches(texts[i], q),
     );
     function clear() {
       search("");
       filter("");
       equip("");
+      selectCategory("");
       more(24);
     }
     const plan = (i: string) =>
@@ -593,7 +599,7 @@ async function boot() {
               </div>
               <div className="bar">
                 <h2 aria-live="polite">{fa(results.length)} حرکت</h2>
-                {(q || gear || muscle) && (
+                {(q || gear || muscle || category) && (
                   <button className="reset" onClick={clear}>
                     پاک کردن فیلترها
                     <X />
@@ -842,6 +848,23 @@ async function boot() {
                 ))}
               </select>
             </label>
+            <label className="category-filter">
+              دستهٔ حرکت
+              <select
+                value={category}
+                onChange={(e) => {
+                  selectCategory(e.target.value);
+                  more(24);
+                }}
+              >
+                <option value="">همه دسته‌ها</option>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.title}
+                  </option>
+                ))}
+              </select>
+            </label>
             <h3>تجهیزات</h3>
             <div className="options">
               {[{ id: "", title: "همه تجهیزات" }, ...equipment].map((c) => (
@@ -868,19 +891,29 @@ async function boot() {
         {kind === "exercise" && focus && (
           <Dialog title={focus.title} close={close}>
             <div className="detail">
-              <Art x={focus} detail />
-              {(focus.demo || focus.photo) && <small>{focus.credit}</small>}
+              <Art key={focus.id} x={focus} detail />
               <p dir="ltr" lang="en">
                 {focus.name}
               </p>
               <dl>
                 <dt>عضله هدف</dt>
                 <dd>{m[focus.muscle]}</dd>
+                <dt>دستهٔ حرکت</dt>
+                <dd>{categoryNames[focus.category]}</dd>
                 <dt>عضلات درگیر</dt>
                 <dd>{focus.others.join("، ") || "ثبت نشده"}</dd>
                 <dt>تجهیزات مورد نیاز</dt>
                 <dd>{g[focus.gear]}</dd>
               </dl>
+              {focus.steps[0] && (
+                <p
+                  className="exercise-summary"
+                  dir={focus.reviewed ? "rtl" : "ltr"}
+                  lang={focus.reviewed ? "fa" : "en"}
+                >
+                  {focus.steps[0]}
+                </p>
+              )}
               <h3>نحوه اجرای حرکت</h3>
               {!focus.reviewed && (
                 <p>

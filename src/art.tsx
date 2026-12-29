@@ -76,27 +76,72 @@ export function Anatomy({ id }: { id: string }) {
 }
 export function Art({ x, detail = false }: { x: Exercise; detail?: boolean }) {
   const [failed, set] = useState(false);
-  const path = (detail && x.demo) || x.photo;
+  const [play, setPlay] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const demo = detail ? x.sourceDemo || x.demo : undefined;
+  const path = (play && demo) || x.photo;
+  const source = path && path === x.sourceDemo;
+  const visible = path && !failed;
   return (
-    <div className="art" aria-hidden="true">
-      {path && !failed ? (
-        <img
-          src={import.meta.env.BASE_URL + path.slice(1)}
-          onError={() => set(true)}
-          loading="lazy"
-          alt=""
-        />
-      ) : x.art >= 0 ? (
-        <div
-          className="pose"
-          style={{
-            backgroundPosition:
-              (x.art % 3) * 50 + "% " + (Math.floor(x.art / 3) * 100) / 3 + "%",
-          }}
-        />
-      ) : (
-        <Anatomy id={x.muscle} />
+    <>
+      <div className="art" aria-hidden={detail ? undefined : true}>
+        {visible ? (
+          <img
+            className={source ? "exercise-gif" : undefined}
+            src={import.meta.env.BASE_URL + path.slice(1)}
+            onError={() => set(true)}
+            loading="lazy"
+            decoding="async"
+            width={source ? 180 : undefined}
+            height={source ? 180 : undefined}
+            alt={
+              detail
+                ? (demo === path ? "نمایش حرکت " : "تصویر حرکت ") + x.title
+                : ""
+            }
+          />
+        ) : x.art >= 0 ? (
+          <div
+            className="pose"
+            style={{
+              backgroundPosition:
+                (x.art % 3) * 50 +
+                "% " +
+                (Math.floor(x.art / 3) * 100) / 3 +
+                "%",
+            }}
+          />
+        ) : (
+          <Anatomy id={x.muscle} />
+        )}
+      </div>
+      {detail && (
+        <div className="demo-controls">
+          {visible && (
+            <small>
+              <bdi>{source ? x.attribution : x.credit}</bdi>
+            </small>
+          )}
+          {demo && (
+            <button
+              className="soft"
+              onClick={() => {
+                if (failed) {
+                  set(false);
+                  setPlay(true);
+                } else setPlay(!play);
+              }}
+            >
+              {failed
+                ? "تلاش دوباره برای نمایش حرکت"
+                : play
+                  ? "توقف نمایش حرکت"
+                  : "پخش نمایش حرکت"}
+            </button>
+          )}
+        </div>
       )}
-    </div>
+    </>
   );
 }

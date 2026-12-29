@@ -60,6 +60,40 @@ try {
       200,
     );
   await p.evaluate(() => document.fonts.ready);
+  if (process.env.ZVARZ_INCLUDE_GIFS === "1") {
+    const { exercises } = await (
+      await ctx.request.get(new URL("library.json", url).href)
+    ).json();
+    const paths = exercises.map((x) => x.sourceDemo);
+    assert(paths.every((path) => path?.startsWith("/media/videos/")));
+    assert.equal(new Set(paths).size, exercises.length);
+    for (let start = 0; start < paths.length; start += 24) {
+      await Promise.all(
+        paths.slice(start, start + 24).map(async (path) => {
+          const response = await ctx.request.head(
+            new URL(path.slice(1), url).href,
+          );
+          assert.equal(response.status(), 200, path);
+          assert.match(response.headers()["content-type"], /^image\/gif/);
+          await response.dispose();
+        }),
+      );
+    }
+    assert.equal(await el(".grid img[src$='.gif']").count(), 0);
+    for (const width of [1440, 390]) {
+      await p.setViewportSize({ width, height: 844 });
+      await click(".open");
+      await has(".exercise-gif");
+      await p.waitForFunction(
+        () => document.querySelector(".exercise-gif")?.naturalWidth === 180,
+      );
+      assert.match(await el(".demo-controls").innerText(), /© Gym visual/);
+      await button("توقف نمایش حرکت");
+      assert.equal(await el(".exercise-gif").count(), 0);
+      await button("بستن");
+      await el("dialog").waitFor({ state: "detached" });
+    }
+  }
   console.log(
     "Navigation ms",
     await p.evaluate(
@@ -94,6 +128,20 @@ try {
       (t) => t.includes("سینه") && t.includes("هالتر"),
     ),
   );
+  await click(".reset");
+  await query.fill("BENCH press");
+  await click(".filter");
+  await el("dialog select").nth(1).selectOption("chest");
+  await button("هالتر");
+  await click("dialog .primary");
+  await el("dialog").waitFor({ state: "detached" });
+  await has(".card");
+  assert(
+    (await el(".meta").allTextContents()).every((t) => t.includes("هالتر")),
+  );
+  await click(".open");
+  assert((await el(".detail dd").allTextContents()).includes("سینه"));
+  await button("بستن");
   await click(".reset");
   await p.evaluate(() => scrollTo(0, 420));
   await el(".open").nth(5).click();
@@ -154,6 +202,19 @@ try {
       (await navigator.serviceWorker.ready).scope,
     ]),
   );
+  if (process.env.ZVARZ_INCLUDE_GIFS === "1") {
+    await click('a[href="#library"]');
+    await query.fill("اسکوات");
+    await click(".open");
+    await p.waitForFunction(async () => {
+      const gif = document.querySelector(".exercise-gif");
+      return gif?.naturalWidth === 180 && !!(await caches.match(gif.src));
+    });
+    await button("بستن");
+    await el("dialog").waitFor({ state: "detached" });
+    await click('a[href="#ready"]');
+    await has('a[href="#ready"][aria-current]');
+  }
   await ctx.setOffline(true);
   await p.setViewportSize({ width: 390, height: 844 });
   await p.reload();
@@ -162,6 +223,11 @@ try {
   await query.fill("اسکوات");
   await click(".open");
   await has("ol");
+  if (process.env.ZVARZ_INCLUDE_GIFS === "1") {
+    await p.waitForFunction(
+      () => document.querySelector(".exercise-gif")?.naturalWidth === 180,
+    );
+  }
   await button("بستن");
   await click('a[href="#mine"]');
   await button("ویرایش");

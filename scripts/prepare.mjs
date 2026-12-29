@@ -18,6 +18,27 @@ const ajv = new Ajv({ strict: false });
 formats(ajv);
 const valid = ajv.compile(json("data/exercises.schema.json"));
 assert(valid(source), "data/exercises.json " + ajv.errorsText(valid.errors));
+const categories = {
+  waist: "میان‌تنه",
+  "upper legs": "بالای پا",
+  back: "پشت",
+  "lower legs": "پایین پا",
+  chest: "سینه",
+  "upper arms": "بالای بازو",
+  cardio: "هوازی",
+  shoulders: "سرشانه",
+  "lower arms": "ساعد",
+  neck: "گردن",
+};
+const includeDemos = process.env.ZVARZ_INCLUDE_GIFS === "1";
+const inventory = new Set(
+  fs
+    .readdirSync("videos", { recursive: true, withFileTypes: true })
+    .filter((entry) => entry.isFile() && /\.gif$/i.test(entry.name))
+    .map((entry) =>
+      (entry.parentPath + "/" + entry.name).replaceAll("\\", "/"),
+    ),
+);
 const byId = new Map(),
   unmapped = [],
   warnings = [],
@@ -27,6 +48,22 @@ const byId = new Map(),
 for (const x of source) {
   assert(!byId.has(x.id), "data/exercises.json duplicate " + x.id);
   byId.set(x.id, x);
+  assert(Object.hasOwn(categories, x.category), "Unknown category for " + x.id);
+  assert(
+    /^videos\/(?:[\w.-]+\/)*[\w.-]+\.gif$/i.test(x.gif_url) &&
+      !x.gif_url.split("/").some((part) => part === "." || part === ".."),
+    "Unsafe GIF path " + x.gif_url,
+  );
+  assert(inventory.delete(x.gif_url), "Missing or duplicate GIF " + x.gif_url);
+  const bytes = fs.readFileSync(x.gif_url);
+  assert(
+    /^GIF8[79]a$/.test(bytes.toString("ascii", 0, 6)),
+    "Invalid GIF " + x.gif_url,
+  );
+  assert(
+    bytes.readUInt16LE(6) === 180 && bytes.readUInt16LE(8) === 180,
+    "Unexpected GIF dimensions " + x.gif_url,
+  );
   if (
     x.category !== x.body_part ||
     !fs.existsSync(x.image) ||
@@ -34,6 +71,7 @@ for (const x of source) {
   )
     warnings.push(x.id);
 }
+assert(inventory.size === 0, "Unmapped GIFs: " + [...inventory].join(", "));
 const str = (x) => typeof x === "string" && x.trim().length > 0;
 const checkFields = (fields, entry, path) => {
   assert(entry && typeof entry === "object", path);
@@ -146,6 +184,8 @@ const exercises = source
       name,
       title: t.title || "ترجمه نام در دست تهیه است",
       muscle,
+      category: x.category,
+      sourceDemo: includeDemos ? "/media/" + x.gif_url : undefined,
       gear,
       others,
       terms: [body_part, target, tool, ...(t.synonyms || [])].join(" "),
@@ -205,6 +245,10 @@ fs.writeFileSync(
   "public/library.json",
   JSON.stringify({
     settings,
+    categories: Object.entries(categories).map(([id, title]) => ({
+      id,
+      title,
+    })),
     exercises,
     muscles: muscles.filter((m) => exercises.some((e) => e.muscle === m.id)),
     equipment: equipment.filter((g) => exercises.some((e) => e.gear === g.id)),

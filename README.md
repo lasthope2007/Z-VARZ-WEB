@@ -58,6 +58,18 @@ npm run preview
 
 در «برنامه‌های من» دکمهٔ پشتیبان‌گیری، یک پروندهٔ JSON از برنامه‌های ذخیره‌شده می‌سازد. پیش‌نویس را ابتدا ذخیره کنید. برای بازگرداندن، «بازیابی» را بزنید و پرونده را انتخاب کنید. موارد معتبر به صورت نسخهٔ جدید اضافه می‌شوند.
 
+### پیش‌نمایش مجموعهٔ GIF
+
+برای آزمون محلی مجموعهٔ اصلی، در PowerShell اجرا کنید.
+
+```powershell
+$env:ZVARZ_INCLUDE_GIFS = '1'
+npm run build
+npm run preview
+```
+
+این ساخت، GIF اصلی هر حرکت را با ابعاد ۱۸۰×۱۸۰ و اعتبار منبع در جزئیات نمایش می‌دهد. برای اجرای آزمون رسانه، پیش از پاک کردن متغیر، `npm run e2e` را اجرا کنید. سپس متغیر را با `Remove-Item Env:ZVARZ_INCLUDE_GIFS` پاک کنید و برای بازگشت به خروجی معمولی، دوباره `npm run build` را اجرا کنید. گردش‌کار انتشار با مجوز کتبی Gym visual، مجموعهٔ کامل GIF را در سایت منتشر می‌کند.
+
 ## مجوز
 
-[مجوز اصلی MIT](LICENSE) و [اطلاعیه](NOTICE.md) حفظ شده‌اند. رسانه‌های اصلی © Gym visual — https://gymvisual.com/ خارج از مجوز MIT هستند. تکثیر مخزن اجازهٔ استفاده از آن‌ها را نمی‌دهد. پوشه‌های images و videos از قبل در مخزن عمومی هستند و در خروجی وب قرار ندارند. [مجوز قلم](public/Vazirmatn-LICENSE.txt) نیز در خروجی است. برای راه‌اندازی و نگهداری، [راهنمای Pages CMS](https://pagescms.org/docs/configuration/)، [Vite](https://vite.dev/guide/static-deploy.html) و [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) را ببینید.
+[مجوز اصلی MIT](LICENSE) و [اطلاعیه](NOTICE.md) حفظ شده‌اند. رسانه‌های اصلی © Gym visual — https://gymvisual.com/ خارج از مجوز MIT هستند. تکثیر مخزن اجازهٔ استفاده از آن‌ها را نمی‌دهد. گردش‌کار انتشار GIFهای پوشهٔ videos را با ابعاد اصلی و ذکر نام صاحب اثر در سایت نمایش می‌دهد. [مجوز قلم](public/Vazirmatn-LICENSE.txt) نیز در خروجی است. برای راه‌اندازی و نگهداری، [راهنمای Pages CMS](https://pagescms.org/docs/configuration/)، [Vite](https://vite.dev/guide/static-deploy.html) و [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) را ببینید.

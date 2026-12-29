@@ -11,6 +11,9 @@ export type Exercise = {
   title: string;
   name: string;
   terms: string;
+  category: string;
+  sourceDemo?: string;
+  attribution?: string;
   steps: string[];
   reviewed: boolean;
   others: string[];
@@ -26,6 +29,7 @@ export type Data = {
   exercises: Exercise[];
   workouts: Plan[];
   muscles: Category[];
+  categories: Category[];
   equipment: Category[];
   settings: {
     heading: string;

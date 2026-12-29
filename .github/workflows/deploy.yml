@@ -10,6 +10,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    env:
+      ZVARZ_INCLUDE_GIFS: "1"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
