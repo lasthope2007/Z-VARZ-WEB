@@ -6,3 +6,10 @@ __pycache__/
 
 # Claude Code local settings (do not publish)
 .claude/
+
+node_modules/
+dist/
+public/library.json
+.test-output/
+
+debug.log

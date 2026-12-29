@@ -1,0 +1,212 @@
+[
+  {
+    "id": "body-weight",
+    "title": "وزن بدن",
+    "order": 1,
+    "source": [
+      "body weight"
+    ]
+  },
+  {
+    "id": "dumbbell",
+    "title": "دمبل",
+    "order": 2,
+    "source": [
+      "dumbbell"
+    ]
+  },
+  {
+    "id": "barbell",
+    "title": "هالتر",
+    "order": 3,
+    "source": [
+      "barbell",
+      "olympic barbell"
+    ]
+  },
+  {
+    "id": "cable",
+    "title": "سیم‌کش",
+    "order": 4,
+    "source": [
+      "cable"
+    ]
+  },
+  {
+    "id": "leverage-machine",
+    "title": "دستگاه اهرمی",
+    "order": 5,
+    "source": [
+      "leverage machine"
+    ]
+  },
+  {
+    "id": "band",
+    "title": "کش تمرینی",
+    "order": 6,
+    "source": [
+      "band",
+      "resistance band"
+    ]
+  },
+  {
+    "id": "kettlebell",
+    "title": "کتل‌بل",
+    "order": 7,
+    "source": [
+      "kettlebell"
+    ]
+  },
+  {
+    "id": "smith-machine",
+    "title": "اسمیت",
+    "order": 8,
+    "source": [
+      "smith machine"
+    ]
+  },
+  {
+    "id": "ez-barbell",
+    "title": "هالتر خم",
+    "order": 9,
+    "source": [
+      "ez barbell"
+    ]
+  },
+  {
+    "id": "stability-ball",
+    "title": "توپ تعادلی",
+    "order": 10,
+    "source": [
+      "stability ball"
+    ]
+  },
+  {
+    "id": "medicine-ball",
+    "title": "مدیسن بال",
+    "order": 11,
+    "source": [
+      "medicine ball"
+    ]
+  },
+  {
+    "id": "weighted",
+    "title": "وزنه",
+    "order": 12,
+    "source": [
+      "weighted"
+    ]
+  },
+  {
+    "id": "assisted",
+    "title": "کمکی",
+    "order": 13,
+    "source": [
+      "assisted"
+    ]
+  },
+  {
+    "id": "rope",
+    "title": "طناب",
+    "order": 14,
+    "source": [
+      "rope"
+    ]
+  },
+  {
+    "id": "sled-machine",
+    "title": "پرس سورتمه‌ای",
+    "order": 15,
+    "source": [
+      "sled machine"
+    ]
+  },
+  {
+    "id": "upper-body-ergometer",
+    "title": "دوچرخه دستی",
+    "order": 16,
+    "source": [
+      "upper body ergometer"
+    ]
+  },
+  {
+    "id": "bosu-ball",
+    "title": "توپ بوسو",
+    "order": 17,
+    "source": [
+      "bosu ball"
+    ]
+  },
+  {
+    "id": "roller",
+    "title": "فوم رولر",
+    "order": 18,
+    "source": [
+      "roller"
+    ]
+  },
+  {
+    "id": "skierg-machine",
+    "title": "دستگاه اسکی",
+    "order": 19,
+    "source": [
+      "skierg machine"
+    ]
+  },
+  {
+    "id": "hammer",
+    "title": "پتک",
+    "order": 20,
+    "source": [
+      "hammer"
+    ]
+  },
+  {
+    "id": "wheel-roller",
+    "title": "چرخ شکم",
+    "order": 21,
+    "source": [
+      "wheel roller"
+    ]
+  },
+  {
+    "id": "stationary-bike",
+    "title": "دوچرخه ثابت",
+    "order": 22,
+    "source": [
+      "stationary bike"
+    ]
+  },
+  {
+    "id": "tire",
+    "title": "لاستیک",
+    "order": 23,
+    "source": [
+      "tire"
+    ]
+  },
+  {
+    "id": "trap-bar",
+    "title": "ترپ بار",
+    "order": 24,
+    "source": [
+      "trap bar"
+    ]
+  },
+  {
+    "id": "elliptical-machine",
+    "title": "الپتیکال",
+    "order": 25,
+    "source": [
+      "elliptical machine"
+    ]
+  },
+  {
+    "id": "stepmill-machine",
+    "title": "پله برقی",
+    "order": 26,
+    "source": [
+      "stepmill machine"
+    ]
+  }
+]

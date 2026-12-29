@@ -1,0 +1,28 @@
+{
+  "id": "back",
+  "title": "پشت و زیربغل",
+  "description": "کشش عمودی و پارویی",
+  "groups": [
+    "lats",
+    "upper-back"
+  ],
+  "published": true,
+  "order": 3,
+  "items": [
+    {
+      "exercise": "0652",
+      "sets": 3,
+      "reps": 6
+    },
+    {
+      "exercise": "0027",
+      "sets": 3,
+      "reps": 10
+    },
+    {
+      "exercise": "0198",
+      "sets": 3,
+      "reps": 12
+    }
+  ]
+}

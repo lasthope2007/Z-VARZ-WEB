@@ -1,0 +1,172 @@
+media:
+  input: public/media
+  output: /media
+  extensions: [jpg, jpeg, webp, png, gif]
+content:
+  - name: workouts
+    label: برنامه‌های آماده
+    type: collection
+    path: content/workouts
+    filename: "{fields.id}.json"
+    format: json
+    operations: { rename: false }
+    view: { fields: [title, published, order], primary: title }
+    fields:
+      - {
+          name: id,
+          label: شناسه یکتا,
+          description: فقط حروف کوچک لاتین و عدد و خط تیره؛ پس از ساخت تغییر ندهید,
+          type: string,
+          required: true,
+        }
+      - { name: title, label: نام برنامه, type: string, required: true }
+      - { name: description, label: توضیح کوتاه, type: text }
+      - { name: cover, label: تصویر مجاز جلد, type: image }
+      - name: groups
+        label: گروه‌های عضلانی
+        type: reference
+        required: true
+        options:
+          {
+            collection: muscles,
+            multiple: true,
+            value: "{id}",
+            label: "{title}",
+            search: "title,id",
+          }
+      - name: items
+        label: حرکات به ترتیب اجرا
+        type: object
+        list: true
+        required: true
+        fields:
+          - name: exercise
+            label: حرکت
+            type: reference
+            required: true
+            options:
+              {
+                collection: exercises,
+                value: "{basename}",
+                label: "{title} ({basename})",
+                search: "title,id",
+              }
+          - { name: sets, label: ست, type: number, default: 3, required: true }
+          - {
+              name: reps,
+              label: تکرار,
+              type: number,
+              default: 10,
+              required: true,
+            }
+      - { name: published, label: انتشار, type: boolean, default: false }
+      - { name: order, label: ترتیب نمایش, type: number, required: true }
+  - name: exercises
+    label: ترجمه حرکات
+    type: collection
+    large: true
+    path: content/exercises
+    format: json
+    filename: "{fields.id}.json"
+    operations: { create: false, rename: false, delete: false }
+    view: { fields: [title, id, reviewed], primary: title, search: [title, id] }
+    fields:
+      - {
+          name: id,
+          label: شناسه اصلی,
+          type: string,
+          required: true,
+          readonly: true,
+        }
+      - { name: title, label: نام فارسی, type: string, required: true }
+      - { name: synonyms, label: نام‌های دیگر, type: string, list: true }
+      - { name: steps, label: مراحل اجرای فارسی, type: text, list: true }
+      - {
+          name: reviewed,
+          label: انتشار مراحل بازبینی‌شده,
+          description: پیش‌نویس ماشینی را با متن اصلی تطبیق دهید و خطاها را اصلاح کنید.,
+          type: boolean,
+          default: false,
+        }
+      - {
+          name: muscle,
+          label: اصلاح عضله هدف,
+          type: reference,
+          options:
+            {
+              collection: muscles,
+              value: "{id}",
+              label: "{title}",
+              search: title,
+            },
+        }
+      - {
+          name: gear,
+          label: اصلاح تجهیزات,
+          type: reference,
+          options:
+            {
+              collection: equipment,
+              value: "{id}",
+              label: "{title}",
+              search: title,
+            },
+        }
+      - { name: photo, label: تصویر دارای مجوز, type: image }
+      - { name: demo, label: پویانمایی دارای مجوز, type: image }
+      - { name: credit, label: صاحب اثر و شرایط استفاده, type: string }
+  - name: muscles
+    label: عضلات
+    type: file
+    path: content/muscles.json
+    list: true
+    format: json
+    fields:
+      - { name: id, label: شناسه ثابت, type: string, required: true }
+      - { name: title, label: عنوان فارسی, type: string, required: true }
+      - { name: order, label: ترتیب نمایش, type: number, required: true }
+      - {
+          name: source,
+          label: عبارت‌های متناظر در منبع,
+          type: string,
+          list: true,
+          required: true,
+        }
+  - name: equipment
+    label: تجهیزات
+    type: file
+    path: content/equipment.json
+    list: true
+    format: json
+    fields:
+      - { name: id, label: شناسه ثابت, type: string, required: true }
+      - { name: title, label: عنوان فارسی, type: string, required: true }
+      - { name: order, label: ترتیب نمایش, type: number, required: true }
+      - {
+          name: source,
+          label: عبارت‌های متناظر در منبع,
+          type: string,
+          list: true,
+          required: true,
+        }
+  - name: settings
+    label: تنظیمات سایت
+    type: file
+    path: content/settings.json
+    format: json
+    fields:
+      - { name: heading, label: عنوان صفحه, type: string, required: true }
+      - {
+          name: placeholder,
+          label: راهنمای جست‌وجو,
+          type: string,
+          required: true,
+        }
+      - { name: intro, label: معرفی کوتاه, type: string }
+      - { name: footer, label: پایین صفحه, type: string, required: true }
+      - {
+          name: description,
+          label: توضیح موتور جست‌وجو,
+          type: text,
+          required: true,
+        }

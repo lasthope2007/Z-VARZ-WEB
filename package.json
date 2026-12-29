@@ -1,0 +1,35 @@
+{
+  "name": "z-varz",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/prepare.mjs",
+    "dev": "npm run validate && vite",
+    "build": "npm run validate && tsc --noEmit && vite build && node scripts/release.mjs",
+    "test": "vitest run",
+    "preview": "vite preview",
+    "e2e": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/vazirmatn": "^6.0.1",
+    "idb": "^8.0.4",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "ajv": "^8.21.0",
+    "ajv-formats": "^3.0.1",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "legs",
+  "title": "پا و باسن",
+  "description": "از اسکوات تا ساق پا",
+  "groups": [
+    "glutes",
+    "calves"
+  ],
+  "published": true,
+  "order": 2,
+  "items": [
+    {
+      "exercise": "0043",
+      "sets": 3,
+      "reps": 10
+    },
+    {
+      "exercise": "1460",
+      "sets": 3,
+      "reps": 10
+    },
+    {
+      "exercise": "0032",
+      "sets": 3,
+      "reps": 6
+    },
+    {
+      "exercise": "1373",
+      "sets": 3,
+      "reps": 12
+    }
+  ]
+}

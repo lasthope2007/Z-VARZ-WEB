@@ -1,0 +1,34 @@
+{
+  "id": "upper",
+  "title": "سینه و پشت",
+  "description": "حرکت‌های فشاری و کششی",
+  "groups": [
+    "pectorals",
+    "upper-back",
+    "lats"
+  ],
+  "published": true,
+  "order": 7,
+  "items": [
+    {
+      "exercise": "0289",
+      "sets": 3,
+      "reps": 10
+    },
+    {
+      "exercise": "0027",
+      "sets": 3,
+      "reps": 10
+    },
+    {
+      "exercise": "0662",
+      "sets": 3,
+      "reps": 12
+    },
+    {
+      "exercise": "0652",
+      "sets": 3,
+      "reps": 6
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "core",
+  "title": "شکم و پهلو",
+  "description": "تمرین روی زمین و ایستاده",
+  "groups": [
+    "abs"
+  ],
+  "published": true,
+  "order": 6,
+  "items": [
+    {
+      "exercise": "0274",
+      "sets": 3,
+      "reps": 10
+    },
+    {
+      "exercise": "0003",
+      "sets": 3,
+      "reps": 10
+    },
+    {
+      "exercise": "0002",
+      "sets": 3,
+      "reps": 12
+    },
+    {
+      "exercise": "0001",
+      "sets": 3,
+      "reps": 12
+    }
+  ]
+}

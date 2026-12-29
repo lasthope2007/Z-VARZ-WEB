@@ -1,0 +1,34 @@
+{
+  "id": "arms",
+  "title": "سرشانه و بازو",
+  "description": "تمرین با دمبل و سیم‌کش",
+  "groups": [
+    "delts",
+    "biceps",
+    "triceps"
+  ],
+  "published": true,
+  "order": 5,
+  "items": [
+    {
+      "exercise": "0405",
+      "sets": 3,
+      "reps": 10
+    },
+    {
+      "exercise": "0334",
+      "sets": 3,
+      "reps": 10
+    },
+    {
+      "exercise": "0294",
+      "sets": 3,
+      "reps": 12
+    },
+    {
+      "exercise": "0201",
+      "sets": 3,
+      "reps": 12
+    }
+  ]
+}

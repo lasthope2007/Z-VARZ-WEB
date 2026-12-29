@@ -1,0 +1,154 @@
+[
+  {
+    "id": "pectorals",
+    "title": "سینه",
+    "order": 1,
+    "source": [
+      "pectorals"
+    ]
+  },
+  {
+    "id": "lats",
+    "title": "زیربغل",
+    "order": 2,
+    "source": [
+      "lats"
+    ]
+  },
+  {
+    "id": "delts",
+    "title": "سرشانه",
+    "order": 3,
+    "source": [
+      "delts"
+    ]
+  },
+  {
+    "id": "biceps",
+    "title": "جلو بازو",
+    "order": 4,
+    "source": [
+      "biceps"
+    ]
+  },
+  {
+    "id": "triceps",
+    "title": "پشت بازو",
+    "order": 5,
+    "source": [
+      "triceps"
+    ]
+  },
+  {
+    "id": "abs",
+    "title": "شکم",
+    "order": 6,
+    "source": [
+      "abs"
+    ]
+  },
+  {
+    "id": "quads",
+    "title": "چهارسر ران",
+    "order": 7,
+    "source": [
+      "quads"
+    ]
+  },
+  {
+    "id": "glutes",
+    "title": "باسن",
+    "order": 8,
+    "source": [
+      "glutes"
+    ]
+  },
+  {
+    "id": "hamstrings",
+    "title": "پشت ران",
+    "order": 9,
+    "source": [
+      "hamstrings"
+    ]
+  },
+  {
+    "id": "upper-back",
+    "title": "پشت",
+    "order": 10,
+    "source": [
+      "upper back"
+    ]
+  },
+  {
+    "id": "calves",
+    "title": "ساق پا",
+    "order": 11,
+    "source": [
+      "calves"
+    ]
+  },
+  {
+    "id": "forearms",
+    "title": "ساعد",
+    "order": 12,
+    "source": [
+      "forearms"
+    ]
+  },
+  {
+    "id": "traps",
+    "title": "کول",
+    "order": 13,
+    "source": [
+      "traps"
+    ]
+  },
+  {
+    "id": "spine",
+    "title": "کمر",
+    "order": 14,
+    "source": [
+      "spine"
+    ]
+  },
+  {
+    "id": "adductors",
+    "title": "داخل ران",
+    "order": 15,
+    "source": [
+      "adductors"
+    ]
+  },
+  {
+    "id": "abductors",
+    "title": "خارج ران",
+    "order": 16,
+    "source": [
+      "abductors"
+    ]
+  },
+  {
+    "id": "serratus-anterior",
+    "title": "دندانه‌ای قدامی",
+    "order": 17,
+    "source": [
+      "serratus anterior"
+    ]
+  },
+  {
+    "id": "levator-scapulae",
+    "title": "گردن",
+    "order": 18,
+    "source": [
+      "levator scapulae"
+    ]
+  },
+  {
+    "id": "cardiovascular-system",
+    "title": "هوازی",
+    "order": 19,
+    "source": [
+      "cardiovascular system"
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "id": "home",
+  "title": "تمرین با وزن بدن",
+  "description": "بدون وزنه و دستگاه",
+  "groups": [
+    "quads",
+    "pectorals",
+    "glutes",
+    "abs"
+  ],
+  "published": true,
+  "order": 4,
+  "items": [
+    {
+      "exercise": "3119",
+      "sets": 3,
+      "reps": 10
+    },
+    {
+      "exercise": "0662",
+      "sets": 3,
+      "reps": 10
+    },
+    {
+      "exercise": "1460",
+      "sets": 3,
+      "reps": 12
+    },
+    {
+      "exercise": "0274",
+      "sets": 3,
+      "reps": 12
+    }
+  ]
+}
