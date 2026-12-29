@@ -45,6 +45,20 @@ try {
     200,
   );
   await has(".card");
+  const manifestURL = await el("link[rel=manifest]").getAttribute("href");
+  const manifest = await (
+    await ctx.request.get(new URL(manifestURL, url).href)
+  ).json();
+  assert.equal(manifest.name, "Z-VARZ");
+  assert.equal(
+    new URL(manifest.start_url, new URL(manifestURL, url)).href,
+    url,
+  );
+  for (const icon of manifest.icons)
+    assert.equal(
+      (await ctx.request.get(new URL(icon.src, url).href)).status(),
+      200,
+    );
   await p.evaluate(() => document.fonts.ready);
   console.log(
     "Navigation ms",
@@ -65,13 +79,7 @@ try {
   }
   await p.setViewportSize({ width: 1440, height: 950 });
   const query = el(".search input");
-  for (const s of [
-    "پرس سينه",
-    "BENCH press",
-    "اسکات",
-    "جلو‌بازو",
-    "۰«".slice(0, 1) + "۰۲۵",
-  ]) {
+  for (const s of ["پرس سينه", "BENCH press", "اسکات", "جلو‌بازو", "۰۰۲۵"]) {
     await query.fill(s);
     await has(".card");
   }

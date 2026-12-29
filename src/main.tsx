@@ -271,9 +271,16 @@ async function boot() {
     function update(next: Personal) {
       set(next);
       last.current = next;
-      db.then((d) => d.put("local", next, "plans"))
-        .then(() => problem(false))
-        .catch(() => problem(true));
+      return db
+        .then((d) => d.put("local", next, "plans"))
+        .then(() => {
+          problem(false);
+          return true;
+        })
+        .catch(() => {
+          problem(true);
+          return false;
+        });
     }
     const [page, kind, id] = route.split("/");
     const library = page !== "ready" && page !== "mine" && page !== "build";
@@ -345,7 +352,8 @@ async function boot() {
         !confirm("پیش‌نویس فعلی با این برنامه جایگزین شود؟")
       )
         return;
-      if (p || !draft) edit(p || { id: uid(), title: "", items: [] });
+      if ((p && p.id !== draft?.id) || !draft)
+        edit(p || { id: uid(), title: "", items: [] });
       navigate("build");
     }
     function add(x: Exercise) {
@@ -359,13 +367,14 @@ async function boot() {
       });
       notify(has ? "از پیش‌نویس برداشته شد" : "به پیش‌نویس اضافه شد");
     }
-    function duplicate(p: Plan) {
+    async function duplicate(p: Plan) {
       const copy = {
         id: uid(),
         items: p.items,
         title: ("کپی " + p.title).slice(0, 100),
       };
-      update({ ...state, plans: [copy, ...plans] });
+      if (!(await update({ ...state, plans: [copy, ...plans] })))
+        return notify("نسخه فقط در حافظه موقت است.");
       navigate("mine");
       notify("نسخهٔ جدید ذخیره شد");
     }
@@ -378,7 +387,7 @@ async function boot() {
       items.splice(j, 0, ...items.splice(i, 1));
       rows(items);
     }
-    function save() {
+    async function save() {
       if (
         !draft ||
         !draft.title.trim() ||
@@ -386,14 +395,18 @@ async function boot() {
         draft.items.some((x) => !valid(x.sets) || !valid(x.reps))
       )
         return notify("نام، حرکت‌ها و تعداد ست و تکرار را بررسی کنید.");
-      update({
+      const saved = await update({
         plans: [
           { ...draft, title: draft.title.trim() },
           ...plans.filter((p) => p.id !== draft.id),
         ],
       });
       navigate("mine");
-      notify("برنامه ذخیره شد");
+      notify(
+        saved
+          ? "برنامه ذخیره شد"
+          : "برنامه فقط در حافظه موقت است. پشتیبان بگیرید.",
+      );
     }
     function backup() {
       const a = document.createElement("a");
