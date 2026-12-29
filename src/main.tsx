@@ -268,9 +268,7 @@ async function boot() {
       clearTimeout(timer.current);
       timer.current = window.setTimeout(() => tell(""), 2700);
     }
-    function update(next: Personal) {
-      set(next);
-      last.current = next;
+    function persist(next: Personal) {
       return db
         .then((d) => d.put("local", next, "plans"))
         .then(() => {
@@ -281,6 +279,11 @@ async function boot() {
           problem(true);
           return false;
         });
+    }
+    function update(next: Personal) {
+      set(next);
+      last.current = next;
+      return persist(next);
     }
     const [page, kind, id] = route.split("/");
     const library = page !== "ready" && page !== "mine" && page !== "build";
@@ -395,12 +398,16 @@ async function boot() {
         draft.items.some((x) => !valid(x.sets) || !valid(x.reps))
       )
         return notify("نام، حرکت‌ها و تعداد ست و تکرار را بررسی کنید.");
-      const saved = await update({
+      const next = {
         plans: [
           { ...draft, title: draft.title.trim() },
           ...plans.filter((p) => p.id !== draft.id),
         ],
-      });
+      };
+      const saved = await persist(next);
+      if (last.current !== state) return;
+      last.current = next;
+      set(next);
       navigate("mine");
       notify(
         saved

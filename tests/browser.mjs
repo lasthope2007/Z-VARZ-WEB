@@ -112,6 +112,7 @@ try {
   assert.equal(await el(".editorRow input").nth(2).inputValue(), "۴");
   await shot("builder");
   await button("ذخیره برنامه");
+  await p.waitForURL("**/#mine");
   await has(".plan");
   await p.reload();
   await has(".plan");
@@ -196,7 +197,12 @@ try {
   assert.deepEqual(errors, []);
   console.log("Offline and multipage PNG checks passed");
 } finally {
-  console.log("Final route", p.url(), errors);
+  console.log(
+    "Final route",
+    p.url(),
+    errors,
+    (await el("body").innerText()).slice(0, 320),
+  );
   await shot("last").catch(() => {});
   await b.close();
   await server?.close();
